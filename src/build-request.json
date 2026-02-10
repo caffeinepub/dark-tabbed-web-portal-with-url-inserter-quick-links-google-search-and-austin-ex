@@ -1,0 +1,186 @@
+{
+  "kind": "build_request",
+  "title": "Dark tabbed web portal with URL inserter, quick links, Google search, and Austin Executor galaxy theme",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a single-page tabbed interface so navigation happens inside the site (no full-page redirect) with tabs for: Home, Google, Quick Links (YouTube/Discord/TikTok/Roblox), and Austin Executor.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Add there be tabs in the sight so it doesnt redirect you"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking any tab changes the visible content without reloading the page",
+        "The browser remains on the app’s URL (no navigation away from the site)",
+        "Tabs include: Home, Google, Quick Links, Austin Executor"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add a working URL inserter (address bar) that lets the user enter a URL and open it in an in-app \"web view\" area within a new/internal tab panel; if the destination refuses to be embedded (e.g., blocks iframes), show a clear error state and provide a button to open that URL in a new browser tab.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "there is a url inserter than works"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is an input field to enter a URL and a Go/Open action",
+        "Entering a valid URL attempts to load it inside the app without redirecting the whole page",
+        "If embedding is blocked, the UI shows an explanation and an \"Open in new tab\" fallback button",
+        "Invalid URLs show a validation message in English"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Provide quick-access options for YouTube, Discord, TikTok, and Roblox inside the app (as buttons/cards) that open their respective destinations in the in-app web view panel (or show the same embed-blocked fallback behavior if not embeddable).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "an option which leads you to youtube, discord, tiktok, and roblox"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Quick Links tab displays four options: YouTube, Discord, TikTok, Roblox",
+        "Selecting an option loads the destination in the in-app web view without redirecting the whole page",
+        "If any destination cannot be embedded, the same embed-blocked fallback behavior appears"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a Google experience inside the site without requiring login by providing a Google search panel (search input + results link-out) and, when possible, an embedded view; if embedding Google is blocked, show a friendly message and allow opening the search results in a new browser tab.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "make a webite that has google in it but you dont have to log in"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Google tab provides a search input and a Search action",
+        "Search results allow users to open results without requiring any app login",
+        "If embedded Google cannot load, the UI displays a clear fallback with an \"Open Google in new tab\" option"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Ensure the application has no login requirement anywhere (do not add Internet Identity or any auth gating) and do not persist user browsing data or URLs across sessions.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "doesnt need login whatsoever",
+          "you dont have to log in"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No login buttons, prompts, or authentication flows are present in the UI",
+        "Refreshing the page does not restore previously entered URLs/history (no persistence)",
+        "Backend does not store any user-entered URLs, history, or personal data"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create an \"Austin Executor\" section styled as a dark, immersive page with a full-screen galaxy animated GIF background covering the entire view; the content must remain readable on top of the background.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "and austin executor which has a galaxy backgroud GIF taken the whole space and the background is dark"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Austin Executor tab shows a full-viewport galaxy animated background image",
+        "The overall page styling is dark",
+        "Foreground content (titles/buttons/panels) is readable against the animated background"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a consistent, creative dark visual theme across the whole site (typography, spacing, component styling) that complements a galaxy/space aesthetic and avoids a blue/purple primary palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "the background is dark"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages share a consistent dark theme (backgrounds, text, surfaces)",
+        "Primary accents are not blue/purple",
+        "The theme is applied consistently to tabs, inputs, buttons, and panels"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Do not implement any functionality that downloads/saves files to the user’s computer; the app should avoid generating downloads and should not auto-save any files.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "doesnt save you files to your computer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No UI features trigger downloads (no export/download buttons)",
+        "No backend endpoints are added for file generation or file download",
+        "App behavior does not automatically download files during normal usage"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add the required generated static image asset(s) to the frontend and render them from the app bundle (do not serve generated images through the backend). Place generated assets under frontend/public/assets/generated and reference them in the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are stored under frontend/public/assets/generated",
+        "UI references the images as static assets (not fetched from backend)",
+        "Austin Executor uses the galaxy GIF as its full-screen background"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not edit any files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT.",
+    "Use English for any user-facing text.",
+    "Do not add any login/authentication requirement (including Internet Identity) for accessing features."
+  ],
+  "nonGoals": [
+    "Bypassing third-party site restrictions on embedding (e.g., X-Frame-Options/CSP) beyond providing a graceful fallback.",
+    "Implementing a real code/script executor or any exploit/cheat functionality under \"Austin Executor\".",
+    "Storing browsing history, bookmarks, or user data across sessions.",
+    "Integrating third-party authentication providers."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Galaxy starfield animated background, dark and high-contrast (austin-galaxy-bg.dim_1920x1080.gif)"
+    ],
+    "edits": []
+  }
+}

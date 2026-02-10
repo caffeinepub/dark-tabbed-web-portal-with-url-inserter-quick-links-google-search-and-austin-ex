@@ -1,0 +1,20 @@
+{
+  "backend/main.mo": "Empty Motoko actor with no backend logic.",
+  "feature_evidence.json": "Feature evidence report listing app features, related files, components, and test IDs.",
+  "frontend-file-summaries.txt": "Text file summarizing each frontend source file for reference.",
+  "frontend/index.css": "Tailwind base and theme variables defining dark color scheme and component styling.",
+  "frontend/index.html": "Base HTML file loading the React app entry point.",
+  "frontend/src/App.tsx": "Main React component implementing tabbed navigation and layout structure.",
+  "frontend/src/components/WebViewPanel.tsx": "URL input component with validation, iframe embedding, and fallback for blocked sites.",
+  "frontend/src/hooks/useActor.ts": "Hook creating and managing a backend actor instance with react-query.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Context and hooks for managing Internet Identity login and identity persistence.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file exporting nothing because no backend queries are used.",
+  "frontend/src/index.css": "Tailwind-based global styles with galaxy-themed color variables.",
+  "frontend/src/main.tsx": "React entry point wrapping the app in QueryClientProvider and InternetIdentityProvider.",
+  "frontend/src/pages/AustinExecutorTab.tsx": "Renders a themed Austin Executor page with a galaxy background and informational cards describing features.",
+  "frontend/src/pages/GoogleTab.tsx": "Implements an in-app Google search panel with embedded iframe results and a fallback when embedding is blocked.",
+  "frontend/src/pages/HomeTab.tsx": "Displays the main home panel containing a WebViewPanel for entering and viewing arbitrary URLs.",
+  "frontend/src/pages/QuickLinksTab.tsx": "Provides quick-access buttons to major sites and embeds them in an iframe with fallback handling for blocked embeds.",
+  "frontend/tailwind.config.js": "Configures Tailwind CSS with custom colors, animations, plugins, and container settings.",
+  "project_state.json": "Describes the project’s state, requirements, existing features, and design notes for a tabbed dark-themed web app with embedded browsing."
+}

@@ -1,0 +1,176 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-single-page-tabbed-interface-so-navigation-happens-inside-the-site-no-full-page-redirect-with-tabs-for-home-google-quick-links-youtube-discord-tiktok-roblox-and-austin-executor",
+      "featureTitle": "Implement a single-page tabbed interface so navigation happens inside the site (no full-page redirect) with tabs for: Home, Google, Quick Links (YouTube/Discord/TikTok/Roblox), and Austin Executor.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-working-url-inserter-address-bar-that-lets-the-user-enter-a-url-and-open-it-in-an-in-app-web-view-area-within-a-new-internal-tab-panel-if-the-destination-refuses-to-be-embedded-e-g-blocks-iframes-show-a-clear-error-state-and-provide-a-button-to-open-that-url-in-a-new-browser-tab",
+      "featureTitle": "Add a working URL inserter (address bar) that lets the user enter a URL and open it in an in-app \"web view\" area within a new/internal tab panel; if the destination refuses to be embedded (e.g., blocks iframes), show a clear error state and provide a button to open that URL in a new browser tab.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/WebViewPanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-quick-access-options-for-youtube-discord-tiktok-and-roblox-inside-the-app-as-buttons-cards-that-open-their-respective-destinations-in-the-in-app-web-view-panel-or-show-the-same-embed-blocked-fallback-behavior-if-not-embeddable",
+      "featureTitle": "Provide quick-access options for YouTube, Discord, TikTok, and Roblox inside the app (as buttons/cards) that open their respective destinations in the in-app web view panel (or show the same embed-blocked fallback behavior if not embeddable).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/QuickLinksTab.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-google-experience-inside-the-site-without-requiring-login-by-providing-a-google-search-panel-search-input-results-link-out-and-when-possible-an-embedded-view-if-embedding-google-is-blocked-show-a-friendly-message-and-allow-opening-the-search-results-in-a-new-browser-tab",
+      "featureTitle": "Add a Google experience inside the site without requiring login by providing a Google search panel (search input + results link-out) and, when possible, an embedded view; if embedding Google is blocked, show a friendly message and allow opening the search results in a new browser tab.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/GoogleTab.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-application-has-no-login-requirement-anywhere-do-not-add-internet-identity-or-any-auth-gating-and-do-not-persist-user-browsing-data-or-urls-across-sessions",
+      "featureTitle": "Ensure the application has no login requirement anywhere (do not add Internet Identity or any auth gating) and do not persist user browsing data or URLs across sessions.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-austin-executor-section-styled-as-a-dark-immersive-page-with-a-full-screen-galaxy-animated-gif-background-covering-the-entire-view-the-content-must-remain-readable-on-top-of-the-background",
+      "featureTitle": "Create an \"Austin Executor\" section styled as a dark, immersive page with a full-screen galaxy animated GIF background covering the entire view; the content must remain readable on top of the background.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/AustinExecutorTab.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-consistent-creative-dark-visual-theme-across-the-whole-site-typography-spacing-component-styling-that-complements-a-galaxy-space-aesthetic-and-avoids-a-blue-purple-primary-palette",
+      "featureTitle": "Apply a consistent, creative dark visual theme across the whole site (typography, spacing, component styling) that complements a galaxy/space aesthetic and avoids a blue/purple primary palette.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-do-not-implement-any-functionality-that-downloads-saves-files-to-the-user-s-computer-the-app-should-avoid-generating-downloads-and-should-not-auto-save-any-files",
+      "featureTitle": "Do not implement any functionality that downloads/saves files to the user’s computer; the app should avoid generating downloads and should not auto-save any files.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/WebViewPanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-required-generated-static-image-asset-s-to-the-frontend-and-render-them-from-the-app-bundle-do-not-serve-generated-images-through-the-backend-place-generated-assets-under-frontend-public-assets-generated-and-reference-them-in-the-ui",
+      "featureTitle": "Add the required generated static image asset(s) to the frontend and render them from the app bundle (do not serve generated images through the backend). Place generated assets under frontend/public/assets/generated and reference them in the UI.",
+      "files": [
+        "frontend/src/pages/AustinExecutorTab.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

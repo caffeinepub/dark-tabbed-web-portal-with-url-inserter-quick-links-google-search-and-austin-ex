@@ -1,0 +1,222 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Dark tabbed web portal with in-app web view, quick links, Google search, and Austin Executor galaxy theme",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a single-page tabbed interface with panels for Home, Google, Quick Links, and Austin Executor (no full-page redirects).",
+      "acceptanceCriteria": [
+        "Clicking any tab changes the visible content without reloading the page",
+        "The browser remains on the app’s URL (no navigation away from the site)",
+        "Tabs include: Home, Google, Quick Links, Austin Executor"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the SPA shell with an in-app tab system and four panels (Home, Google, Quick Links, Austin Executor). Use the shadcn-ui Tabs (and related primitives) to implement accessible tab switching and consistent styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire tab navigation state so content swaps in-place without changing location or navigating away. Ensure all navigation for this app uses internal state changes only (no full-page redirects)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add a URL inserter that loads a URL in an in-app web view with embed-blocked detection, validation messaging, and open-in-new-tab fallback.",
+      "acceptanceCriteria": [
+        "There is an input field to enter a URL and a Go/Open action",
+        "Entering a valid URL attempts to load it inside the app without redirecting the whole page",
+        "If embedding is blocked, the UI shows an explanation and an \"Open in new tab\" fallback button",
+        "Invalid URLs show a validation message in English"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/WebViewPanel.tsx",
+          "operation": "create",
+          "description": "Create a reusable WebViewPanel component that includes (1) a URL input and Go/Open action, (2) an in-app iframe area, (3) English URL validation, and (4) an embed-blocked error state with an \"Open in new tab\" button fallback. Use shadcn-ui Input/Button/Card (or similar) for consistent UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/WebViewPanel.tsx",
+          "operation": "modify",
+          "description": "Implement iframe loading/error handling to gracefully detect probable embed blocking (e.g., iframe error/timeout/never-load heuristic) and switch to a clear error state while preserving the app’s URL (no navigation away)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate WebViewPanel into the Home tab as an internal panel area and wire it to accept user-entered URLs for in-app loading (no page reload)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Provide Quick Links for YouTube, Discord, TikTok, and Roblox that open in the in-app web view with the same embed-blocked fallback behavior.",
+      "acceptanceCriteria": [
+        "Quick Links tab displays four options: YouTube, Discord, TikTok, Roblox",
+        "Selecting an option loads the destination in the in-app web view without redirecting the whole page",
+        "If any destination cannot be embedded, the same embed-blocked fallback behavior appears"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/QuickLinksTab.tsx",
+          "operation": "create",
+          "description": "Create the Quick Links tab panel UI with four options (YouTube, Discord, TikTok, Roblox) rendered as buttons/cards. Use shadcn-ui Button/Card for consistent styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/QuickLinksTab.tsx",
+          "operation": "modify",
+          "description": "Wire each quick link selection to load the corresponding URL into the shared WebViewPanel behavior (including embed-blocked fallback and open-in-new-tab)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire QuickLinksTab into the main tab system and connect it to a WebViewPanel instance (shared or per-tab) so selections open in-app without leaving the site."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a Google search panel (no login) with results link-out and optional embedded view with a friendly fallback when embedding is blocked.",
+      "acceptanceCriteria": [
+        "Google tab provides a search input and a Search action",
+        "Search results allow users to open results without requiring any app login",
+        "If embedded Google cannot load, the UI displays a clear fallback with an \"Open Google in new tab\" option"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/GoogleTab.tsx",
+          "operation": "create",
+          "description": "Create a Google tab panel with a search input and Search action (English UI) that generates a Google search URL and presents results link-out options (open in new browser tab) without any app login. Use shadcn-ui Input/Button for consistent styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GoogleTab.tsx",
+          "operation": "modify",
+          "description": "Attempt to show an embedded view of the generated Google search URL using the same in-app WebViewPanel behavior; if embedding is blocked, show a friendly explanation and an \"Open Google in new tab\" option."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire GoogleTab into the main tab system and ensure it uses the same embed-blocked fallback UX patterns as the rest of the app."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Ensure the UI has no login/auth prompts and does not persist any browsing data or entered URLs across sessions.",
+      "acceptanceCriteria": [
+        "No login buttons, prompts, or authentication flows are present in the UI",
+        "Refreshing the page does not restore previously entered URLs/history (no persistence)",
+        "Backend does not store any user-entered URLs, history, or personal data"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Remove the InternetIdentityProvider wrapper and any Internet Identity initialization from the app bootstrap so there is no login/authentication requirement or UI prompt."
+        },
+        {
+          "path": "frontend/src/hooks/useInternetIdentity.ts",
+          "operation": "modify",
+          "description": "Ensure this auth hook/provider is not required by the application flow (leave unused or adjust exports as needed to prevent runtime usage), and confirm no auth UI is surfaced anywhere."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure all URL/web view state is kept only in in-memory React state (no localStorage/sessionStorage/indexedDB usage) so refresh resets inputs and there is no browsing history persistence."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create an Austin Executor section with a full-screen animated galaxy GIF background and readable foreground content.",
+      "acceptanceCriteria": [
+        "Austin Executor tab shows a full-viewport galaxy animated background image",
+        "The overall page styling is dark",
+        "Foreground content (titles/buttons/panels) is readable against the animated background"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AustinExecutorTab.tsx",
+          "operation": "create",
+          "description": "Create the Austin Executor tab panel with a full-viewport background using the generated asset at frontend/public/assets/generated/austin-galaxy-bg.dim_1920x1080.gif and a dark overlay/surface layer so text and controls remain readable. Use shadcn-ui Card/Button where helpful; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AustinExecutorTab into the main tab system under the \"Austin Executor\" tab label."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a consistent, creative dark galaxy/space theme across the whole site while avoiding a blue/purple primary palette.",
+      "acceptanceCriteria": [
+        "All pages share a consistent dark theme (backgrounds, text, surfaces)",
+        "Primary accents are not blue/purple",
+        "The theme is applied consistently to tabs, inputs, buttons, and panels"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles using Tailwind + CSS variables to enforce a consistent dark theme across the app, including background/surface/foreground and a non-blue/non-purple primary accent (e.g., amber/green/red). Ensure typography/spacing defaults support readability on dark surfaces."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions (as needed) to support the dark galaxy aesthetic (e.g., custom accent colors not in blue/purple range) and ensure consistent styling hooks for tabs, inputs, buttons, and panels."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the global theme consistently across the tab bar and all panels (shared layout container, surfaces, and text styles) to maintain a cohesive dark galaxy look."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Avoid any download/save-to-computer features and prevent auto-download behavior during normal usage.",
+      "acceptanceCriteria": [
+        "No UI features trigger downloads (no export/download buttons)",
+        "No backend endpoints are added for file generation or file download",
+        "App behavior does not automatically download files during normal usage"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the UI contains no download/export actions and that navigation uses only in-app iframe viewing or external link opening (in a new browser tab) without initiating file downloads."
+        },
+        {
+          "path": "frontend/src/components/WebViewPanel.tsx",
+          "operation": "modify",
+          "description": "Confirm the web view fallback behavior only offers safe link-out (open URL in new browser tab) and does not implement any file-saving or download-triggering controls."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add required generated static image assets under frontend/public/assets/generated and reference them from the UI bundle (no backend serving).",
+      "acceptanceCriteria": [
+        "Generated images are stored under frontend/public/assets/generated",
+        "UI references the images as static assets (not fetched from backend)",
+        "Austin Executor uses the galaxy GIF as its full-screen background"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/austin-galaxy-bg.dim_1920x1080.gif",
+          "operation": "create",
+          "description": "Add the generated static asset to the app bundle at frontend/public/assets/generated/austin-galaxy-bg.dim_1920x1080.gif (served as a static frontend asset, not via backend)."
+        },
+        {
+          "path": "frontend/src/pages/AustinExecutorTab.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/austin-galaxy-bg.dim_1920x1080.gif as the full-screen background for the Austin Executor tab (static asset reference from the frontend bundle)."
+        }
+      ]
+    }
+  ]
+}

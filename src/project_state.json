@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a dark-themed website that embeds Google without login, provides a working URL inserter, and includes tabbed navigation (no full-page redirects) with quick links to YouTube, Discord, TikTok, and Roblox, plus an 'Austin Executor' section using a full-screen galaxy background GIF.",
+  "architectural_notes": [
+    "Use a tabbed UI layout to switch between embedded content (Google, URL view, and quick-link destinations) without full-page navigation."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Galaxy starfield animated background, dark and high-contrast (austin-galaxy-bg.dim_1920x1080.gif)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-single-page-tabbed-interface-so-navigation-happens-inside-the-site-no-full-page-redirect-with-tabs-for-home-google-quick-links-youtube-discord-tiktok-roblox-and-austin-executor",
+      "title": "Implement a single-page tabbed interface so navigation happens inside the site (no full-page redirect) with tabs for: Home, Google, Quick Links (YouTube/Discord/TikTok/Roblox), and Austin Executor.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-working-url-inserter-address-bar-that-lets-the-user-enter-a-url-and-open-it-in-an-in-app-web-view-area-within-a-new-internal-tab-panel-if-the-destination-refuses-to-be-embedded-e-g-blocks-iframes-show-a-clear-error-state-and-provide-a-button-to-open-that-url-in-a-new-browser-tab",
+      "title": "Add a working URL inserter (address bar) that lets the user enter a URL and open it in an in-app \"web view\" area within a new/internal tab panel; if the destination refuses to be embedded (e.g., blocks iframes), show a clear error state and provide a button to open that URL in a new browser tab.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-quick-access-options-for-youtube-discord-tiktok-and-roblox-inside-the-app-as-buttons-cards-that-open-their-respective-destinations-in-the-in-app-web-view-panel-or-show-the-same-embed-blocked-fallback-behavior-if-not-embeddable",
+      "title": "Provide quick-access options for YouTube, Discord, TikTok, and Roblox inside the app (as buttons/cards) that open their respective destinations in the in-app web view panel (or show the same embed-blocked fallback behavior if not embeddable).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-google-experience-inside-the-site-without-requiring-login-by-providing-a-google-search-panel-search-input-results-link-out-and-when-possible-an-embedded-view-if-embedding-google-is-blocked-show-a-friendly-message-and-allow-opening-the-search-results-in-a-new-browser-tab",
+      "title": "Add a Google experience inside the site without requiring login by providing a Google search panel (search input + results link-out) and, when possible, an embedded view; if embedding Google is blocked, show a friendly message and allow opening the search results in a new browser tab.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-application-has-no-login-requirement-anywhere-do-not-add-internet-identity-or-any-auth-gating-and-do-not-persist-user-browsing-data-or-urls-across-sessions",
+      "title": "Ensure the application has no login requirement anywhere (do not add Internet Identity or any auth gating) and do not persist user browsing data or URLs across sessions.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-austin-executor-section-styled-as-a-dark-immersive-page-with-a-full-screen-galaxy-animated-gif-background-covering-the-entire-view-the-content-must-remain-readable-on-top-of-the-background",
+      "title": "Create an \"Austin Executor\" section styled as a dark, immersive page with a full-screen galaxy animated GIF background covering the entire view; the content must remain readable on top of the background.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-creative-dark-visual-theme-across-the-whole-site-typography-spacing-component-styling-that-complements-a-galaxy-space-aesthetic-and-avoids-a-blue-purple-primary-palette",
+      "title": "Apply a consistent, creative dark visual theme across the whole site (typography, spacing, component styling) that complements a galaxy/space aesthetic and avoids a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-do-not-implement-any-functionality-that-downloads-saves-files-to-the-user-s-computer-the-app-should-avoid-generating-downloads-and-should-not-auto-save-any-files",
+      "title": "Do not implement any functionality that downloads/saves files to the user’s computer; the app should avoid generating downloads and should not auto-save any files.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-required-generated-static-image-asset-s-to-the-frontend-and-render-them-from-the-app-bundle-do-not-serve-generated-images-through-the-backend-place-generated-assets-under-frontend-public-assets-generated-and-reference-them-in-the-ui",
+      "title": "Add the required generated static image asset(s) to the frontend and render them from the app bundle (do not serve generated images through the backend). Place generated assets under frontend/public/assets/generated and reference them in the UI.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Embed Google in the website without requiring any login and without saving files to the user’s computer",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add a working URL inserter/address bar for navigating to arbitrary URLs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add quick-access options/links to YouTube, Discord, TikTok, and Roblox",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement tabs within the site so navigation does not redirect away from the main page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "No-login requirement across the entire site",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create an 'Austin Executor' section/page with a full-screen galaxy background GIF and overall dark theme",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Dark tabbed web portal with URL inserter, quick links, Google search, and Austin Executor galaxy theme",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

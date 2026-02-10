@@ -1,0 +1,12 @@
+{
+  "frontend/src/App.tsx": "Main application component with tabbed navigation (Home, Google, Quick Links, Austin Executor) using shadcn/ui Tabs, includes header and footer with caffeine.ai attribution.",
+  "frontend/src/main.tsx": "Application entry point that wraps the app with QueryClientProvider only (Internet Identity removed per requirements).",
+  "frontend/src/pages/HomeTab.tsx": "Home tab component that displays a welcome card with the WebViewPanel for URL navigation.",
+  "frontend/src/pages/GoogleTab.tsx": "Google search tab with search input, embedded iframe attempt, and fallback to open in new tab when embedding is blocked.",
+  "frontend/src/pages/QuickLinksTab.tsx": "Quick links tab displaying YouTube, Discord, TikTok, and Roblox as clickable cards with brand icons, embedded iframe view, and fallback handling.",
+  "frontend/src/pages/AustinExecutorTab.tsx": "Austin Executor tab with full-screen galaxy GIF background, dark overlay for readability, and cosmic-themed content cards.",
+  "frontend/src/components/WebViewPanel.tsx": "Reusable component for URL input with validation, iframe embedding, error detection, and \"Open in New Tab\" fallback for blocked embeds.",
+  "frontend/src/hooks/useQueries.ts": "Empty hooks file as all functionality is client-side only with no backend queries needed.",
+  "frontend/src/index.css": "Global styles with dark theme OKLCH color system using amber/gold accent colors (avoiding blue/purple) for galaxy aesthetic.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended theme matching the dark galaxy aesthetic and custom border radius."
+}
